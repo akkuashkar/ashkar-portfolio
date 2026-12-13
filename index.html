@@ -32,21 +32,21 @@ body{background:radial-gradient(ellipse at 85% 8%,#1b3028 0%,transparent 29%),va
 const btn=document.getElementById('va-btn'),panel=document.getElementById('va-panel'),log=document.getElementById('va-log'),input=document.getElementById('va-input'),mic=document.getElementById('va-mic');
 btn.onclick=()=>panel.classList.toggle('open');
 let vaVoice=null;function pickVoice(){const vs=speechSynthesis.getVoices();const pref=['Google US English','Samantha','Microsoft Aria','Microsoft Jenny','Karen','Moira','Tessa','Google UK English Female'];for(const n of pref){const v=vs.find(x=>x.name.includes(n));if(v){vaVoice=v;return}}vaVoice=vs.find(v=>v.lang&&v.lang.startsWith('en')&&/female|zira|samantha|aria|jenny/i.test(v.name))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null}if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t){log.innerHTML+='<p><b>AI:</b> '+t+'</p>';log.scrollTop=log.scrollHeight;try{speechSynthesis.cancel()}catch(e){}const chunks=t.match(/[^.!?]+[.!?]?/g)||[t];let i=0;function next(){if(i>=chunks.length)return;const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(chunks[i++].trim().slice(0,180)));a.onended=next;a.onerror=()=>{try{const u=new SpeechSynthesisUtterance(t);if(vaVoice)u.voice=vaVoice;u.rate=0.96;speechSynthesis.speak(u)}catch(e){}};a.play().catch(()=>a.onerror())}next()}
+function say(pair){const file=Array.isArray(pair)?pair[0]:null;const t=Array.isArray(pair)?pair[1]:pair;log.innerHTML+='<p><b>AI:</b> '+t+'</p>';log.scrollTop=log.scrollHeight;try{speechSynthesis.cancel()}catch(e){}if(file){const a=new Audio('audio/'+file+'.mp3');a.play().catch(()=>{});return}const chunks=t.match(/[^.!?]+[.!?]?/g)||[t];let i=0;function next(){if(i>=chunks.length)return;const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(chunks[i++].trim().slice(0,180)));a.onended=next;a.onerror=()=>{try{const u=new SpeechSynthesisUtterance(t);if(vaVoice)u.voice=vaVoice;u.rate=0.96;speechSynthesis.speak(u)}catch(e){}};a.play().catch(()=>a.onerror())}next()}
 function answer(q){q=q.toLowerCase();
-if(/experience|years|about|who/.test(q))return 'Muhammed Ashkar is a Senior Mobile Application Developer in Dubai with 6 years of experience building Flutter apps for iOS and Android.';
-if(/project|work|app/.test(q))return 'His recent work includes IQLIQ, a UAE lifestyle app with Gemini AI and root and jailbreak detection. Earlier projects include Tharacart Marketplace, Foodzer, Live to Smile, and Ebotto E-Learning.';
-if(/skill|tech|stack|flutter/.test(q))return 'His core skills are Flutter and Dart, BLoC and Riverpod, Clean Architecture, Firebase, REST APIs, Method Channels with Kotlin and Swift, AI integration, and CI CD with GitHub Actions.';
-if(/certificate|certif|openai|google/.test(q))return 'He completed five OpenAI Academy API pathway courses in December 2026, plus Google Build Apps with Flutter.';
-if(/contact|email|hire|reach/.test(q))return 'You can email him at akkuashkar158@gmail.com, or connect on LinkedIn. He is based in Dubai, UAE.';
-if(/cv|resume/.test(q))return 'You can view his CV using the View CV button at the top of this page.';
-if(/salary|notice|available/.test(q))return 'For availability and compensation, please contact Muhammed directly by email.';
-if(/education|degree|college|study/.test(q))return 'Muhammed has a Bachelor of Computer Applications from Calicut University, completed in 2020.';
-if(/language|malayalam|english/.test(q))return 'He speaks English and Malayalam.';
-if(/location|where|dubai|uae/.test(q))return 'He is based in Dubai, UAE.';
-if(/why hire|hire him|strength/.test(q))return 'He brings 6 years of Flutter experience, published apps, AI integration, native security, and CI CD release automation.';
-if(/hello|hi|hey/.test(q))return 'Hello! Ask me about Muhammed’s experience, projects, or skills.';
-return 'I am Muhammed’s portfolio agent, so I mainly answer about his experience, projects, skills, certificates, and contact details. For other topics, please email him at akkuashkar158@gmail.com.';}
+if(/experience|years|about|who/.test(q))return ['experience','Muhammed Ashkar is a Senior Mobile Application Developer in Dubai with 6 years of experience building Flutter apps for iOS and Android.'];
+if(/project|work|app/.test(q))return ['projects','His recent work includes IQLIQ, a UAE lifestyle app with Gemini AI and root and jailbreak detection. Earlier projects include Tharacart Marketplace, Foodzer, Live to Smile, and Ebotto E-Learning.'];
+if(/skill|tech|stack|flutter/.test(q))return ['skills','His core skills are Flutter and Dart, BLoC and Riverpod, Clean Architecture, Firebase, REST APIs, Method Channels with Kotlin and Swift, AI integration, and CI CD with GitHub Actions.'];
+if(/certificate|certif|openai|google/.test(q))return ['certificates','He completed five OpenAI Academy API pathway courses in December 2026, plus Google Build Apps with Flutter.'];
+if(/contact|email|hire|reach/.test(q))return ['contact','You can email him at akkuashkar158@gmail.com, or connect on LinkedIn. He is based in Dubai, UAE.'];
+if(/cv|resume/.test(q))return ['cv','You can view his CV using the View CV button at the top of this page.'];
+if(/salary|notice|available/.test(q))return ['salary','For availability and compensation, please contact Muhammed directly by email.'];
+if(/education|degree|college|study/.test(q))return ['education','Muhammed has a Bachelor of Computer Applications from Calicut University, completed in 2020.'];
+if(/language|malayalam|english/.test(q))return ['languages','He speaks English and Malayalam.'];
+if(/location|where|dubai|uae/.test(q))return ['location','He is based in Dubai, UAE.'];
+if(/why hire|hire him|strength/.test(q))return ['hire','He brings 6 years of Flutter experience, published apps, AI integration, native security, and CI CD release automation.'];
+if(/hello|hi|hey/.test(q))return ['hello','Hello! Ask me about Muhammed’s experience, projects, or skills.'];
+return ['fallback','I am Muhammed’s portfolio agent, so I mainly answer about his experience, projects, skills, certificates, and contact details. For other topics, please email him at akkuashkar158@gmail.com.'];}
 function ask(){const q=input.value.trim();if(!q)return;log.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p>';input.value='';say(answer(q));}
 document.getElementById('va-send').onclick=ask;
 input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
