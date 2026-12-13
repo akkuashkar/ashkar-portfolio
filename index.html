@@ -48,7 +48,7 @@ if(/location|where|dubai|uae/.test(q))return ['location','He is based in Dubai, 
 if(/why hire|hire him|strength/.test(q))return ['hire','He brings 6 years of Flutter experience, published apps, AI integration, native security, and CI CD release automation.'];
 if(/hello|hi|hey/.test(q))return ['hello','Hello! Ask me about Muhammed’s experience, projects, or skills.'];
 return ['fallback','I am Muhammed’s portfolio agent, so I mainly answer about his experience, projects, skills, certificates, and contact details. For other topics, please email him at akkuashkar158@gmail.com.'];}
-function ask(){const q=input.value.trim();if(!q)return;const tp=document.createElement('p');tp.className='va-typing';tp.innerHTML='<b>AI:</b> <span></span><span></span><span></span>';log.appendChild(tp);log.scrollTop=log.scrollHeight;setTimeout(()=>tp.remove(),1400);log.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p>';input.value='';say(vary(answer(q)));}
+function ask(){const q=input.value.trim();if(!q)return;log.innerHTML+='<p><b>You:</b> '+q.replace(/</g,'&lt;')+'</p>';const tp=document.createElement('p');tp.className='va-typing';tp.innerHTML='<b>AI:</b> <span></span><span></span><span></span>';log.appendChild(tp);log.scrollTop=log.scrollHeight;input.value='';setTimeout(()=>{tp.remove();say(vary(answer(q)))},1200);}
 document.getElementById('va-send').onclick=ask;
 input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
