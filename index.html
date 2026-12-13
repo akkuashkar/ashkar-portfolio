@@ -31,7 +31,8 @@ body{background:radial-gradient(ellipse at 85% 8%,#1b3028 0%,transparent 29%),va
 (function(){
 const btn=document.getElementById('va-btn'),panel=document.getElementById('va-panel'),log=document.getElementById('va-log'),input=document.getElementById('va-input'),mic=document.getElementById('va-mic');
 btn.onclick=()=>panel.classList.toggle('open');
-function say(t){log.innerHTML+='<p><b>AI:</b> '+t+'</p>';log.scrollTop=log.scrollHeight;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+let vaVoice=null;function pickVoice(){const vs=speechSynthesis.getVoices();const pref=['Google US English','Samantha','Microsoft Aria','Microsoft Jenny','Karen','Moira','Tessa','Google UK English Female'];for(const n of pref){const v=vs.find(x=>x.name.includes(n));if(v){vaVoice=v;return}}vaVoice=vs.find(v=>v.lang&&v.lang.startsWith('en')&&/female|zira|samantha|aria|jenny/i.test(v.name))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null}if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){log.innerHTML+='<p><b>AI:</b> '+t+'</p>';log.scrollTop=log.scrollHeight;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(vaVoice)u.voice=vaVoice;u.rate=0.96;u.pitch=1.05;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
 function answer(q){q=q.toLowerCase();
 if(/experience|years|about|who/.test(q))return 'Muhammed Ashkar is a Senior Mobile Application Developer in Dubai with 6 years of experience building Flutter apps for iOS and Android.';
 if(/project|work|app/.test(q))return 'His recent work includes IQLIQ, a UAE lifestyle app with Gemini AI and root and jailbreak detection. Earlier projects include Tharacart Marketplace, Foodzer, Live to Smile, and Ebotto E-Learning.';
