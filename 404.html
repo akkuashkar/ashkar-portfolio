@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Muhammed Ashkar T</title>
+<script>
+  // GitHub Pages has no rewrites, so a direct load of /projects (or
+  // /ashkar-portfolio/projects) lands here. Remember the section and bounce
+  // to the home page, where nav-routes.js restores the path and scrolls.
+  // On Vercel the section routes are rewritten, so this only shows for
+  // genuinely unknown paths.
+  (function () {
+    var sections = ['expertise', 'projects', 'experience', 'education', 'certifications', 'contact', 'top'];
+    var parts = location.pathname.split('/').filter(Boolean);
+    var last = parts[parts.length - 1] || '';
+    var base = parts[0] === 'ashkar-portfolio' ? '/ashkar-portfolio' : '';
+    if (sections.indexOf(last) !== -1) {
+      try { sessionStorage.setItem('nav-path-route', last); } catch (e) {}
+      location.replace(base + '/');
+    }
+  })();
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #0b0f14; color: #e6edf3; display: grid; place-items: center; min-height: 100vh; margin: 0; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { color: #d4af37; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>The page you are looking for does not exist.</p>
+  <p><a id="home" href="/">Back to home</a></p>
+</main>
+<script>
+  if (location.pathname.indexOf('/ashkar-portfolio/') === 0) {
+    document.getElementById('home').href = '/ashkar-portfolio/';
+  }
+</script>
+</body>
+</html>
