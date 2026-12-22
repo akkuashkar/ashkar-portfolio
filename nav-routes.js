@@ -22,6 +22,7 @@
       ? '/ashkar-portfolio'
       : '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userNavigated = false;
 
   function pathFor(id) {
     return id === 'top' ? (base ? base + '/' : '/') : base + '/' + id;
@@ -74,6 +75,7 @@
       if (!id) return;
       event.preventDefault();
       event.stopPropagation();
+      userNavigated = true;
       if (location.pathname !== pathFor(id)) setUrl(id, true);
       show(id, true);
     },
@@ -81,6 +83,7 @@
   );
 
   window.addEventListener('popstate', () => {
+    userNavigated = true;
     show(idFromPath(location.pathname) || 'top', true);
   });
 
@@ -109,9 +112,13 @@
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   show(initial, false);
-  // Fonts/images can shift layout after first paint; settle once loaded,
-  // unless the visitor has already navigated to another section.
+  // Fonts/images can shift layout after first paint, so settle once loaded.
+  // The older hash-stripping handler also runs on load and resets the URL
+  // to '/', so re-assert the section path here, after it. Skip both if the
+  // visitor has already navigated to another section.
   window.addEventListener('load', () => {
-    if (idFromPath(location.pathname) === initial) show(initial, false);
+    if (userNavigated) return;
+    if (idFromPath(location.pathname) !== initial) setUrl(initial, false);
+    show(initial, false);
   });
 })();
