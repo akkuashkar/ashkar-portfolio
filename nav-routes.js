@@ -1,7 +1,7 @@
 // Path-based section routing: /projects, /experience, ... instead of #projects.
 // Nav clicks push the section path and smooth-scroll; direct loads of a
 // section path (served index.html by vercel.json, or restored by 404.html on
-// GitHub Pages) land on that section. Legacy #hash links are converted.
+// GitHub Pages) land on that section.
 (() => {
   'use strict';
   if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
@@ -23,6 +23,16 @@
       : '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let userNavigated = false;
+
+  // The Education section has no id in index.html; give it one so /education
+  // can land on it (and the section[id] scroll-margin applies).
+  if (!document.getElementById('education')) {
+    const education = [...document.querySelectorAll('section')].find((section) => {
+      const eyebrow = section.querySelector('.eyebrow');
+      return eyebrow && eyebrow.textContent.includes('Education');
+    });
+    if (education) education.id = 'education';
+  }
 
   function pathFor(id) {
     return id === 'top' ? (base ? base + '/' : '/') : base + '/' + id;
@@ -112,10 +122,8 @@
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   show(initial, false);
-  // Fonts/images can shift layout after first paint, so settle once loaded.
-  // The older hash-stripping handler also runs on load and resets the URL
-  // to '/', so re-assert the section path here, after it. Skip both if the
-  // visitor has already navigated to another section.
+  // Fonts/images can shift layout after first paint, so settle once loaded,
+  // unless the visitor has already navigated to another section.
   window.addEventListener('load', () => {
     if (userNavigated) return;
     if (idFromPath(location.pathname) !== initial) setUrl(initial, false);
