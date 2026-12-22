@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    { "source": "/expertise", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/experience", "destination": "/index.html" },
+    { "source": "/education", "destination": "/index.html" },
+    { "source": "/certifications", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/top", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/expertise/", "destination": "/expertise", "permanent": false },
+    { "source": "/projects/", "destination": "/projects", "permanent": false },
+    { "source": "/experience/", "destination": "/experience", "permanent": false },
+    { "source": "/education/", "destination": "/education", "permanent": false },
+    { "source": "/certifications/", "destination": "/certifications", "permanent": false },
+    { "source": "/contact/", "destination": "/contact", "permanent": false },
+    { "source": "/top/", "destination": "/top", "permanent": false }
+  ]
+}
